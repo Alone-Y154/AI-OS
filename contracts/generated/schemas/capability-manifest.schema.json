@@ -1,0 +1,205 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/capability-manifest.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "inputSchema": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "requiredPermissions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "riskClass": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "actionClass": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "sideEffectClass": {
+      "type": "string",
+      "enum": [
+        "none",
+        "reversible",
+        "irreversible",
+        "external"
+      ]
+    },
+    "supportsDryRun": {
+      "type": "boolean"
+    },
+    "supportsRollback": {
+      "type": "boolean"
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "actionClasses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "required",
+        "actionClasses",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "provider": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "execution": {
+          "type": "string",
+          "enum": [
+            "local",
+            "remote"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "execution"
+      ],
+      "additionalProperties": false
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "degraded",
+        "unavailable",
+        "disabled"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "description",
+    "inputSchema",
+    "outputSchema",
+    "requiredPermissions",
+    "riskClass",
+    "actionClass",
+    "sideEffectClass",
+    "supportsDryRun",
+    "supportsRollback",
+    "confirmation",
+    "provider",
+    "availability"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "__schema2": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema2"
+          }
+        }
+      ]
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "local_read",
+        "local_write_reversible",
+        "external_read",
+        "external_write",
+        "destructive",
+        "financial",
+        "credential_access",
+        "production_deployment",
+        "privacy_sensitive_access"
+      ]
+    }
+  }
+}

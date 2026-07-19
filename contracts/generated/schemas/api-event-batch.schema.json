@@ -1,0 +1,226 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/api-event-batch.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "goal.created",
+              "goal.compiled",
+              "goal.status_changed",
+              "goal.cancelled",
+              "goal.completed",
+              "task.created",
+              "task.state_changed",
+              "agent.created",
+              "agent.state_changed",
+              "agent.checkpointed",
+              "context.allocated",
+              "context.page_faulted",
+              "context.page_fault_resolved",
+              "context.read",
+              "context.access_denied",
+              "capability.granted",
+              "capability.revoked",
+              "capability.invocation_requested",
+              "capability.invoked",
+              "approval.requested",
+              "approval.decided",
+              "model.requested",
+              "model.responded",
+              "model.failed",
+              "artifact.created",
+              "workspace.composed",
+              "verification.started",
+              "verification.check_completed",
+              "verification.completed",
+              "synthesis.requested",
+              "synthesis.completed",
+              "error.recorded"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "enum": [
+              "goal",
+              "task",
+              "agent",
+              "context",
+              "capability",
+              "approval",
+              "model",
+              "artifact",
+              "workspace",
+              "verification",
+              "synthesis",
+              "system"
+            ]
+          },
+          "aggregateId": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "goalId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agentId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taskId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "agent",
+                  "system",
+                  "model",
+                  "capability_provider"
+                ]
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "correlationId": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "causationId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema1"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "sequence",
+          "type",
+          "aggregateType",
+          "aggregateId",
+          "goalId",
+          "agentId",
+          "taskId",
+          "actor",
+          "timestamp",
+          "correlationId",
+          "causationId",
+          "payload"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lastSequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "events",
+    "lastSequence"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema1"
+          }
+        }
+      ]
+    }
+  }
+}

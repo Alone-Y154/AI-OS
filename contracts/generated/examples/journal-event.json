@@ -1,0 +1,23 @@
+{
+  "id": "event.context-page-fault",
+  "sequence": 17,
+  "type": "context.page_fault_resolved",
+  "aggregateType": "context",
+  "aggregateId": "fault.audience-preferences",
+  "goalId": "goal.launch-plan",
+  "agentId": "agent.product-strategist",
+  "taskId": "task.product-brief",
+  "actor": {
+    "type": "system",
+    "id": "system.context-mmu"
+  },
+  "timestamp": "2026-07-19T00:00:00.000Z",
+  "correlationId": "run.launch-plan.1",
+  "causationId": "event.context-page-fault-requested",
+  "payload": {
+    "faultId": "fault.audience-preferences",
+    "resolvedAddresses": [
+      "ctx://goals/launch-plan"
+    ]
+  }
+}

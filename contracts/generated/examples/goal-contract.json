@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "contractVersion": "1.0.0",
+    "labels": {
+      "demo": "launch-plan"
+    }
+  },
+  "id": "goal.launch-plan",
+  "userIntent": "Design a launch plan for a privacy-first personal knowledge application, produce the product brief and implementation outline, prepare a dynamic project workspace, and request approval before any external publication.",
+  "desiredOutcomes": [
+    {
+      "id": "outcome.product-brief",
+      "description": "A privacy-first product brief",
+      "required": true
+    },
+    {
+      "id": "outcome.implementation-outline",
+      "description": "A sequenced implementation outline",
+      "required": true
+    },
+    {
+      "id": "outcome.workspace",
+      "description": "A dynamic project workspace",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "id": "constraint.private-first",
+      "category": "privacy",
+      "description": "Keep all work local unless external publication is explicitly approved",
+      "hard": true
+    }
+  ],
+  "completionCriteria": [
+    {
+      "id": "criterion.artifacts",
+      "description": "Product brief and implementation outline artifacts exist",
+      "kind": "artifact_exists",
+      "target": "product_brief,implementation_outline",
+      "required": true
+    },
+    {
+      "id": "criterion.approval",
+      "description": "The external publication approval is resolved",
+      "kind": "approval_resolved",
+      "target": "capability.external-publish",
+      "required": true
+    }
+  ],
+  "approvalPolicy": {
+    "mode": "risk_based",
+    "requireApprovalFor": [
+      "external_write",
+      "destructive",
+      "financial",
+      "credential_access",
+      "production_deployment",
+      "privacy_sensitive_access"
+    ],
+    "minimumRisk": "high",
+    "allowAgentSelfApproval": false,
+    "approvalTimeoutSeconds": 86400
+  },
+  "privacyPolicy": {
+    "classification": "confidential",
+    "allowedExecution": [
+      "local"
+    ],
+    "allowedProviderIds": [
+      "provider.deterministic"
+    ],
+    "allowProviderRetention": false,
+    "redactBeforeRemote": true
+  },
+  "resourceBudget": {
+    "maxAgents": 6,
+    "maxModelRequests": 24,
+    "maxTokens": 120000,
+    "maxWallClockSeconds": 1800,
+    "maxCostUsd": 5
+  },
+  "preferredModelPolicy": {
+    "preferredProviderId": "provider.deterministic",
+    "preferredModelId": "deterministic.v1",
+    "requireLocal": true,
+    "allowFallback": false,
+    "requiredFeatures": [
+      "structured_completion",
+      "tool_completion"
+    ]
+  },
+  "status": "compiled",
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z",
+  "completedAt": null,
+  "failureReason": null
+}

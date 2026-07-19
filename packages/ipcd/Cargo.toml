@@ -1,0 +1,13 @@
+[package]
+name = "aether-ipcd"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
+

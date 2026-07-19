@@ -1,0 +1,48 @@
+{
+  "id": "publication.external",
+  "version": "1.0.0",
+  "description": "Publish an approved artifact to an external destination.",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "artifactId",
+      "destination"
+    ],
+    "properties": {
+      "artifactId": {
+        "type": "string"
+      },
+      "destination": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "publicationId"
+    ]
+  },
+  "requiredPermissions": [
+    "network.write",
+    "artifacts.read"
+  ],
+  "riskClass": "high",
+  "actionClass": "external_write",
+  "sideEffectClass": "external",
+  "supportsDryRun": true,
+  "supportsRollback": false,
+  "confirmation": {
+    "required": true,
+    "actionClasses": [
+      "external_write"
+    ],
+    "prompt": "Approve external publication of this artifact?"
+  },
+  "provider": {
+    "id": "provider.local-publication-demo",
+    "name": "Local publication simulator",
+    "execution": "local"
+  },
+  "availability": "available"
+}

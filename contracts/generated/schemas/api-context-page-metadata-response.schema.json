@@ -1,0 +1,234 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/api-context-page-metadata-response.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "working",
+            "episodic",
+            "semantic",
+            "procedural",
+            "artifact",
+            "identity",
+            "preference",
+            "system",
+            "session"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "fullContentRef": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9+.-]*:\\/\\/\\S+$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "sourceType": {
+              "type": "string",
+              "enum": [
+                "user",
+                "goal",
+                "agent",
+                "artifact",
+                "system",
+                "import"
+              ]
+            },
+            "sourceId": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "createdBy": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "capturedAt": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "derivation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "sourceType",
+            "sourceId",
+            "createdBy",
+            "capturedAt",
+            "derivation"
+          ],
+          "additionalProperties": false
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "privacyClassification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        },
+        "accessPolicy": {
+          "type": "object",
+          "properties": {
+            "allowedGoalIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "allowedAgentIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "requiredCapabilities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "providerUse": {
+              "type": "string",
+              "enum": [
+                "local_only",
+                "redacted_remote",
+                "remote_allowed"
+              ]
+            }
+          },
+          "required": [
+            "allowedGoalIds",
+            "allowedAgentIds",
+            "requiredCapabilities",
+            "providerUse"
+          ],
+          "additionalProperties": false
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "parent",
+                  "child",
+                  "references",
+                  "derived_from",
+                  "supports",
+                  "contradicts"
+                ]
+              },
+              "targetAddress": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "type",
+              "targetAddress",
+              "weight"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "lastAccessedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "version": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "address",
+        "type",
+        "summary",
+        "fullContentRef",
+        "provenance",
+        "confidence",
+        "importance",
+        "privacyClassification",
+        "accessPolicy",
+        "relationships",
+        "createdAt",
+        "updatedAt",
+        "lastAccessedAt",
+        "contentHash",
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^ctx:\\/\\/(identity|preferences|goals|projects|artifacts|skills|system|sessions)\\/[A-Za-z0-9][A-Za-z0-9._~!$&'()*+,;=:@%/-]*$"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema2": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    }
+  }
+}

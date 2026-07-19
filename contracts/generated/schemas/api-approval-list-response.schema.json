@@ -1,0 +1,297 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/api-approval-list-response.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "requestedAction": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "requestingAgentId": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "reason": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "inputs": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "expectedEffect": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "riskClass": {
+            "$ref": "#/$defs/__schema6"
+          },
+          "actionClass": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "reversible": {
+            "$ref": "#/$defs/__schema8"
+          },
+          "rollbackPlan": {
+            "$ref": "#/$defs/__schema9"
+          },
+          "goalId": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "capabilityId": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "capabilityVersion": {
+            "$ref": "#/$defs/__schema10"
+          },
+          "status": {
+            "$ref": "#/$defs/__schema11"
+          },
+          "decision": {
+            "$ref": "#/$defs/__schema12"
+          },
+          "createdAt": {
+            "$ref": "#/$defs/__schema13"
+          },
+          "updatedAt": {
+            "$ref": "#/$defs/__schema13"
+          },
+          "expiresAt": {
+            "$ref": "#/$defs/__schema14"
+          }
+        },
+        "required": [
+          "id",
+          "requestedAction",
+          "requestingAgentId",
+          "reason",
+          "inputs",
+          "expectedEffect",
+          "riskClass",
+          "actionClass",
+          "reversible",
+          "rollbackPlan",
+          "goalId",
+          "capabilityId",
+          "capabilityVersion",
+          "status",
+          "decision",
+          "createdAt",
+          "updatedAt",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "nextCursor",
+        "total"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "data",
+    "page"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "__schema3": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "__schema4": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema4"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema4"
+          }
+        }
+      ]
+    },
+    "__schema5": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "__schema6": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "__schema7": {
+      "type": "string",
+      "enum": [
+        "local_read",
+        "local_write_reversible",
+        "external_read",
+        "external_write",
+        "destructive",
+        "financial",
+        "credential_access",
+        "production_deployment",
+        "privacy_sensitive_access"
+      ]
+    },
+    "__schema8": {
+      "type": "boolean"
+    },
+    "__schema9": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema10": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "__schema11": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired",
+        "cancelled"
+      ]
+    },
+    "__schema12": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "rejected"
+              ]
+            },
+            "decidedBy": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decidedAt": {
+              "$ref": "#/$defs/__schema13"
+            }
+          },
+          "required": [
+            "outcome",
+            "decidedBy",
+            "reason",
+            "decidedAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema13": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "__schema14": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema13"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

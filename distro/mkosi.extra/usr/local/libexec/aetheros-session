@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+export XDG_CURRENT_DESKTOP="AetherOS:GNOME"
+export XDG_SESSION_DESKTOP="aetheros"
+export DESKTOP_SESSION="aetheros"
+
+exec /usr/bin/gnome-session --session=gnome
+

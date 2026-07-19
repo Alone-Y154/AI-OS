@@ -1,0 +1,39 @@
+{
+  "name": "@aether/kernel-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/server.js"
+  },
+  "scripts": {
+    "predev": "npm run build -w @aether-os/contracts",
+    "dev": "tsx watch src/index.ts",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prebuild": "npm run build -w @aether-os/contracts && npm run clean",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:alpha-ipc": "node dist/alpha-ipc-main.js",
+    "pretest": "npm run build -w @aether-os/contracts",
+    "test": "tsx --test test/**/*.test.ts",
+    "lint": "tsc -p tsconfig.quality.json",
+    "typecheck": "tsc -p tsconfig.quality.json",
+    "demo": "tsx src/demo.ts"
+  },
+  "dependencies": {
+    "@aether-os/contracts": "0.1.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/static": "^10.1.0",
+    "fastify": "^5.6.1",
+    "openai": "^5.23.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Aether Hub
+Comment=Turn goals into governed, verified workflows
+Exec=/usr/bin/aether-hub
+Icon=aether-hub
+Terminal=false
+Type=Application
+Categories=Utility;Office;
+OnlyShowIn=AetherOS;GNOME;
+StartupNotify=true
+

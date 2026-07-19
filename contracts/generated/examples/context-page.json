@@ -1,0 +1,34 @@
+{
+  "address": "ctx://goals/launch-plan",
+  "type": "working",
+  "summary": "The active launch-plan goal requires private local work and approval before publication.",
+  "fullContentRef": "memory://pages/goal.launch-plan/1",
+  "provenance": {
+    "sourceType": "goal",
+    "sourceId": "goal.launch-plan",
+    "createdBy": "system.goal-compiler",
+    "capturedAt": "2026-07-19T00:00:00.000Z",
+    "derivation": []
+  },
+  "confidence": 1,
+  "importance": 1,
+  "privacyClassification": "confidential",
+  "accessPolicy": {
+    "allowedGoalIds": [
+      "goal.launch-plan"
+    ],
+    "allowedAgentIds": [
+      "agent.product-strategist"
+    ],
+    "requiredCapabilities": [
+      "memory.read"
+    ],
+    "providerUse": "local_only"
+  },
+  "relationships": [],
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z",
+  "lastAccessedAt": null,
+  "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "version": 1
+}

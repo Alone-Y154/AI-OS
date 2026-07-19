@@ -1,0 +1,140 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/synthesis-workspace.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "requestId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "workspaceRef": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^[a-z][a-z0-9+.-]*:\\/\\/\\S+$"
+    },
+    "isolation": {
+      "type": "string",
+      "enum": [
+        "directory",
+        "container",
+        "microvm"
+      ]
+    },
+    "filesystemScope": {
+      "type": "object",
+      "properties": {
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "allowSymlinks": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "roots",
+        "readOnly",
+        "allowSymlinks"
+      ],
+      "additionalProperties": false
+    },
+    "networkScope": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "allowlist"
+          ]
+        },
+        "allowedHosts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "allowedPorts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 65535
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "allowedHosts",
+        "allowedPorts"
+      ],
+      "additionalProperties": false
+    },
+    "baseRevision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "expiresAt": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "destroyedAt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "requestId",
+    "workspaceRef",
+    "isolation",
+    "filesystemScope",
+    "networkScope",
+    "baseRevision",
+    "createdAt",
+    "expiresAt",
+    "destroyedAt"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    }
+  }
+}

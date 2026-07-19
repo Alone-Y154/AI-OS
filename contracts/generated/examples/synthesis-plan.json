@@ -1,0 +1,21 @@
+{
+  "id": "synthesis-plan.workspace-extension",
+  "requestId": "synthesis.workspace-extension",
+  "specificationArtifactId": "artifact.synthesis-specification",
+  "steps": [
+    {
+      "id": "synthesis-step.specify",
+      "title": "Specify trusted component",
+      "description": "Create a dry-run implementation task artifact without modifying the live installation.",
+      "dependencyIds": [],
+      "expectedOutputs": [
+        "artifact.synthesis-implementation-task"
+      ],
+      "requiredCapabilityIds": [
+        "artifacts.create"
+      ]
+    }
+  ],
+  "riskSummary": "No code execution or installation occurs during this deterministic dry run.",
+  "createdAt": "2026-07-19T00:00:00.000Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "synthesis-workspace.workspace-extension",
+  "requestId": "synthesis.workspace-extension",
+  "workspaceRef": "workspace://synthesis.workspace-extension/source",
+  "isolation": "directory",
+  "filesystemScope": {
+    "roots": [
+      "workspace://synthesis.workspace-extension/source"
+    ],
+    "readOnly": false,
+    "allowSymlinks": false
+  },
+  "networkScope": {
+    "mode": "none",
+    "allowedHosts": [],
+    "allowedPorts": []
+  },
+  "baseRevision": null,
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "expiresAt": "2026-07-20T00:00:00.000Z",
+  "destroyedAt": null
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AetherOS Session Services
+Comment=Start the Phase 1 AetherOS user-session target
+Exec=/usr/bin/systemctl --user start aether-session.target
+OnlyShowIn=AetherOS;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Phase=Initialization
+

@@ -1,0 +1,18 @@
+{
+  "id": "package.launch-checklist",
+  "requestId": "synthesis.workspace-extension",
+  "name": "Launch readiness checklist",
+  "version": "0.1.0",
+  "packageType": "workspace_component",
+  "manifest": {
+    "id": "package.launch-checklist",
+    "componentType": "launch.readiness"
+  },
+  "packageRef": "package://launch-checklist/0.1.0",
+  "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "signature": "demo-signature-not-for-production",
+  "verificationResultId": "verification.synthesis-workspace-extension",
+  "installationStatus": "not_installed",
+  "rollbackRef": null,
+  "createdAt": "2026-07-19T00:00:00.000Z"
+}

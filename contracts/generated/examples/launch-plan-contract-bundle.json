@@ -1,0 +1,680 @@
+{
+  "goal": {
+    "metadata": {
+      "contractVersion": "1.0.0",
+      "labels": {
+        "demo": "launch-plan"
+      }
+    },
+    "id": "goal.launch-plan",
+    "userIntent": "Design a launch plan for a privacy-first personal knowledge application, produce the product brief and implementation outline, prepare a dynamic project workspace, and request approval before any external publication.",
+    "desiredOutcomes": [
+      {
+        "id": "outcome.product-brief",
+        "description": "A privacy-first product brief",
+        "required": true
+      },
+      {
+        "id": "outcome.implementation-outline",
+        "description": "A sequenced implementation outline",
+        "required": true
+      },
+      {
+        "id": "outcome.workspace",
+        "description": "A dynamic project workspace",
+        "required": true
+      }
+    ],
+    "constraints": [
+      {
+        "id": "constraint.private-first",
+        "category": "privacy",
+        "description": "Keep all work local unless external publication is explicitly approved",
+        "hard": true
+      }
+    ],
+    "completionCriteria": [
+      {
+        "id": "criterion.artifacts",
+        "description": "Product brief and implementation outline artifacts exist",
+        "kind": "artifact_exists",
+        "target": "product_brief,implementation_outline",
+        "required": true
+      },
+      {
+        "id": "criterion.approval",
+        "description": "The external publication approval is resolved",
+        "kind": "approval_resolved",
+        "target": "capability.external-publish",
+        "required": true
+      }
+    ],
+    "approvalPolicy": {
+      "mode": "risk_based",
+      "requireApprovalFor": [
+        "external_write",
+        "destructive",
+        "financial",
+        "credential_access",
+        "production_deployment",
+        "privacy_sensitive_access"
+      ],
+      "minimumRisk": "high",
+      "allowAgentSelfApproval": false,
+      "approvalTimeoutSeconds": 86400
+    },
+    "privacyPolicy": {
+      "classification": "confidential",
+      "allowedExecution": [
+        "local"
+      ],
+      "allowedProviderIds": [
+        "provider.deterministic"
+      ],
+      "allowProviderRetention": false,
+      "redactBeforeRemote": true
+    },
+    "resourceBudget": {
+      "maxAgents": 6,
+      "maxModelRequests": 24,
+      "maxTokens": 120000,
+      "maxWallClockSeconds": 1800,
+      "maxCostUsd": 5
+    },
+    "preferredModelPolicy": {
+      "preferredProviderId": "provider.deterministic",
+      "preferredModelId": "deterministic.v1",
+      "requireLocal": true,
+      "allowFallback": false,
+      "requiredFeatures": [
+        "structured_completion",
+        "tool_completion"
+      ]
+    },
+    "status": "compiled",
+    "createdAt": "2026-07-19T00:00:00.000Z",
+    "updatedAt": "2026-07-19T00:00:00.000Z",
+    "completedAt": null,
+    "failureReason": null
+  },
+  "taskGraph": {
+    "goalId": "goal.launch-plan",
+    "nodes": [
+      {
+        "id": "task.product-brief",
+        "goalId": "goal.launch-plan",
+        "parentTaskId": null,
+        "title": "Draft the product brief",
+        "description": "Synthesize the privacy-first positioning, audience, scope, and launch plan.",
+        "kind": "synthesis",
+        "dependencyIds": [],
+        "assignedAgentId": "agent.product-strategist",
+        "requiredContext": [
+          "ctx://goals/launch-plan",
+          "ctx://preferences/privacy"
+        ],
+        "requiredCapabilities": [
+          "memory.read",
+          "artifacts.create"
+        ],
+        "outputContract": {
+          "description": "A Markdown product brief stored as an artifact",
+          "artifactKinds": [
+            "document"
+          ],
+          "schema": {
+            "type": "object",
+            "required": [
+              "title",
+              "body"
+            ]
+          }
+        },
+        "verificationContract": {
+          "requirements": [
+            {
+              "id": "requirement.artifact",
+              "description": "The product brief artifact must exist",
+              "kind": "artifact",
+              "required": true
+            },
+            {
+              "id": "requirement.provenance",
+              "description": "Context provenance must be retained",
+              "kind": "provenance",
+              "required": true
+            }
+          ],
+          "independentVerifierRequired": false
+        },
+        "state": "ready",
+        "priority": 80,
+        "attempt": 0,
+        "maxAttempts": 2,
+        "blockedReason": null,
+        "createdAt": "2026-07-19T00:00:00.000Z",
+        "updatedAt": "2026-07-19T00:00:00.000Z",
+        "startedAt": null,
+        "completedAt": null
+      },
+      {
+        "id": "task.publication-approval",
+        "goalId": "goal.launch-plan",
+        "parentTaskId": null,
+        "title": "Request publication approval",
+        "description": "Prepare, but do not execute, the external publication capability.",
+        "kind": "approval",
+        "dependencyIds": [
+          "task.product-brief"
+        ],
+        "assignedAgentId": null,
+        "requiredContext": [
+          "ctx://goals/launch-plan"
+        ],
+        "requiredCapabilities": [
+          "publication.external"
+        ],
+        "outputContract": {
+          "description": "A visible approval request",
+          "artifactKinds": [],
+          "schema": {
+            "type": "object",
+            "required": [
+              "approvalRequestId"
+            ]
+          }
+        },
+        "verificationContract": {
+          "requirements": [
+            {
+              "id": "requirement.approval",
+              "description": "An independent user decision is recorded",
+              "kind": "approval",
+              "required": true
+            }
+          ],
+          "independentVerifierRequired": true
+        },
+        "state": "blocked",
+        "priority": 60,
+        "attempt": 0,
+        "maxAttempts": 1,
+        "blockedReason": "Waiting for task.product-brief",
+        "createdAt": "2026-07-19T00:00:00.000Z",
+        "updatedAt": "2026-07-19T00:00:00.000Z",
+        "startedAt": null,
+        "completedAt": null
+      }
+    ],
+    "edges": [
+      {
+        "fromTaskId": "task.publication-approval",
+        "toTaskId": "task.product-brief",
+        "type": "depends_on"
+      }
+    ],
+    "version": 1,
+    "createdAt": "2026-07-19T00:00:00.000Z",
+    "updatedAt": "2026-07-19T00:00:00.000Z"
+  },
+  "agents": [
+    {
+      "id": "agent.product-strategist",
+      "parentGoalId": "goal.launch-plan",
+      "parentAgentId": null,
+      "role": "Product strategist",
+      "objective": "Create a grounded privacy-first product brief and launch outline.",
+      "assignedTaskId": "task.product-brief",
+      "modelProfile": {
+        "providerId": "provider.deterministic",
+        "modelId": "deterministic.v1",
+        "execution": "local",
+        "features": [
+          "structured_completion",
+          "tool_completion"
+        ],
+        "structuredOutputSchema": {
+          "type": "object",
+          "required": [
+            "title",
+            "body"
+          ]
+        }
+      },
+      "contextAllocation": {
+        "pageReferences": [
+          {
+            "address": "ctx://goals/launch-plan",
+            "summary": "The active launch-plan goal requires private local work and approval before publication.",
+            "version": 1,
+            "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "maxPages": 8,
+        "maxTokens": 16000,
+        "allocatedAt": "2026-07-19T00:00:00.000Z"
+      },
+      "capabilityGrants": [
+        {
+          "id": "grant.artifact-create",
+          "capabilityId": "artifacts.create",
+          "capabilityVersion": "1.0.0",
+          "goalId": "goal.launch-plan",
+          "agentId": "agent.product-strategist",
+          "scope": {
+            "artifactKinds": [
+              "document",
+              "plan"
+            ]
+          },
+          "constraints": [
+            "Write only within the current goal"
+          ],
+          "grantedBy": "policy",
+          "grantedAt": "2026-07-19T00:00:00.000Z",
+          "expiresAt": null,
+          "revokedAt": null
+        }
+      ],
+      "resourceBudget": {
+        "maxAgents": 1,
+        "maxModelRequests": 24,
+        "maxTokens": 120000,
+        "maxWallClockSeconds": 1800,
+        "maxCostUsd": 5
+      },
+      "state": "ready",
+      "checkpoint": null,
+      "outputContract": {
+        "description": "A Markdown product brief stored as an artifact",
+        "artifactKinds": [
+          "document"
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "title",
+            "body"
+          ]
+        }
+      },
+      "verificationContract": {
+        "requirements": [
+          {
+            "id": "requirement.artifact",
+            "description": "The product brief artifact must exist",
+            "kind": "artifact",
+            "required": true
+          },
+          {
+            "id": "requirement.provenance",
+            "description": "Context provenance must be retained",
+            "kind": "provenance",
+            "required": true
+          }
+        ],
+        "independentVerifierRequired": false
+      },
+      "createdAt": "2026-07-19T00:00:00.000Z",
+      "updatedAt": "2026-07-19T00:00:00.000Z",
+      "startedAt": null,
+      "completedAt": null,
+      "failureReason": null
+    }
+  ],
+  "contextPage": {
+    "page": {
+      "address": "ctx://goals/launch-plan",
+      "type": "working",
+      "summary": "The active launch-plan goal requires private local work and approval before publication.",
+      "fullContentRef": "memory://pages/goal.launch-plan/1",
+      "provenance": {
+        "sourceType": "goal",
+        "sourceId": "goal.launch-plan",
+        "createdBy": "system.goal-compiler",
+        "capturedAt": "2026-07-19T00:00:00.000Z",
+        "derivation": []
+      },
+      "confidence": 1,
+      "importance": 1,
+      "privacyClassification": "confidential",
+      "accessPolicy": {
+        "allowedGoalIds": [
+          "goal.launch-plan"
+        ],
+        "allowedAgentIds": [
+          "agent.product-strategist"
+        ],
+        "requiredCapabilities": [
+          "memory.read"
+        ],
+        "providerUse": "local_only"
+      },
+      "relationships": [],
+      "createdAt": "2026-07-19T00:00:00.000Z",
+      "updatedAt": "2026-07-19T00:00:00.000Z",
+      "lastAccessedAt": null,
+      "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "version": 1
+    },
+    "content": {
+      "address": "ctx://goals/launch-plan",
+      "version": 1,
+      "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "contentType": "application/json",
+      "encoding": "json",
+      "content": {
+        "goalId": "goal.launch-plan",
+        "intent": "Design a launch plan for a privacy-first personal knowledge application, produce the product brief and implementation outline, prepare a dynamic project workspace, and request approval before any external publication."
+      }
+    }
+  },
+  "pageFault": {
+    "id": "fault.audience-preferences",
+    "goalId": "goal.launch-plan",
+    "agentId": "agent.product-strategist",
+    "requestedAddress": null,
+    "semanticQuery": "What privacy preferences apply to public launch messaging?",
+    "reason": "semantic_query",
+    "requestedAt": "2026-07-19T00:00:00.000Z",
+    "resolvedAt": "2026-07-19T00:00:00.000Z",
+    "resolvedAddresses": [
+      "ctx://goals/launch-plan"
+    ],
+    "deniedReason": null
+  },
+  "capability": {
+    "id": "publication.external",
+    "version": "1.0.0",
+    "description": "Publish an approved artifact to an external destination.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "artifactId",
+        "destination"
+      ],
+      "properties": {
+        "artifactId": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "publicationId"
+      ]
+    },
+    "requiredPermissions": [
+      "network.write",
+      "artifacts.read"
+    ],
+    "riskClass": "high",
+    "actionClass": "external_write",
+    "sideEffectClass": "external",
+    "supportsDryRun": true,
+    "supportsRollback": false,
+    "confirmation": {
+      "required": true,
+      "actionClasses": [
+        "external_write"
+      ],
+      "prompt": "Approve external publication of this artifact?"
+    },
+    "provider": {
+      "id": "provider.local-publication-demo",
+      "name": "Local publication simulator",
+      "execution": "local"
+    },
+    "availability": "available"
+  },
+  "approval": {
+    "id": "approval.external-publication",
+    "requestedAction": "Publish the product brief to the configured external launch destination",
+    "requestingAgentId": "agent.publisher",
+    "reason": "External publication is part of the requested launch plan but requires user authority.",
+    "inputs": {
+      "artifactId": "artifact.product-brief",
+      "destination": "demo://external-publication"
+    },
+    "expectedEffect": "The product brief would become visible outside the local AetherOS runtime.",
+    "riskClass": "high",
+    "actionClass": "external_write",
+    "reversible": false,
+    "rollbackPlan": null,
+    "goalId": "goal.launch-plan",
+    "capabilityId": "publication.external",
+    "capabilityVersion": "1.0.0",
+    "status": "pending",
+    "decision": null,
+    "createdAt": "2026-07-19T00:00:00.000Z",
+    "updatedAt": "2026-07-19T00:00:00.000Z",
+    "expiresAt": "2026-07-20T00:00:00.000Z"
+  },
+  "artifact": {
+    "artifact": {
+      "id": "artifact.product-brief",
+      "parentGoalId": "goal.launch-plan",
+      "producingAgentId": "agent.product-strategist",
+      "sourceTaskId": "task.product-brief",
+      "kind": "document",
+      "name": "Privacy-first personal knowledge product brief",
+      "description": "The verified product brief produced by the product-strategy agent.",
+      "version": 1,
+      "contentType": "text/markdown",
+      "storageRef": "artifact://goal.launch-plan/product-brief/1",
+      "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 512,
+      "metadata": {
+        "audience": "product-team"
+      },
+      "provenance": {
+        "sourceType": "agent",
+        "sourceIds": [
+          "agent.product-strategist",
+          "task.product-brief"
+        ],
+        "modelProviderId": "provider.deterministic",
+        "modelId": "deterministic.v1",
+        "capabilityInvocationIds": [
+          "invocation.artifact-create"
+        ],
+        "contextAddresses": [
+          "ctx://goals/launch-plan"
+        ]
+      },
+      "verificationStatus": "passed",
+      "createdAt": "2026-07-19T00:00:00.000Z"
+    },
+    "content": {
+      "artifactId": "artifact.product-brief",
+      "contentType": "text/markdown",
+      "encoding": "utf8",
+      "content": "# Product brief\n\nA local-first, privacy-first personal knowledge application.",
+      "truncated": false
+    }
+  },
+  "workspace": {
+    "id": "workspace.launch-plan",
+    "goalId": "goal.launch-plan",
+    "title": "Privacy-first launch workspace",
+    "layout": {
+      "kind": "responsive_grid",
+      "columns": 12,
+      "rowHeight": 48,
+      "gap": 16,
+      "breakpoints": {
+        "compact": 640,
+        "medium": 1024,
+        "expanded": 1440
+      }
+    },
+    "components": [
+      {
+        "id": "component.goal-overview",
+        "type": "goal.overview",
+        "title": "Launch goal",
+        "placement": {
+          "column": 0,
+          "row": 0,
+          "width": 8,
+          "height": 4,
+          "minWidth": 4,
+          "minHeight": 3
+        },
+        "props": {
+          "showBudget": true
+        },
+        "dataBindings": [
+          {
+            "target": "goal",
+            "source": "goal",
+            "selector": "$",
+            "refresh": "event_driven",
+            "pollIntervalMs": null
+          }
+        ],
+        "actionIds": [
+          "action.run-goal"
+        ],
+        "visibilityRules": []
+      },
+      {
+        "id": "component.approval-queue",
+        "type": "approval.queue",
+        "title": "Approval required",
+        "placement": {
+          "column": 8,
+          "row": 0,
+          "width": 4,
+          "height": 4,
+          "minWidth": 4,
+          "minHeight": 3
+        },
+        "props": {
+          "emphasizeRisk": true
+        },
+        "dataBindings": [
+          {
+            "target": "approvals",
+            "source": "approvals",
+            "selector": "[?status=='pending']",
+            "refresh": "event_driven",
+            "pollIntervalMs": null
+          }
+        ],
+        "actionIds": [
+          "action.approve",
+          "action.reject"
+        ],
+        "visibilityRules": [
+          {
+            "source": "goal",
+            "selector": "status",
+            "operator": "equals",
+            "value": "awaiting_approval"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "action.run-goal",
+        "type": "goal.run",
+        "label": "Run goal",
+        "payload": {
+          "goalId": "goal.launch-plan"
+        },
+        "requiresConfirmation": false
+      },
+      {
+        "id": "action.approve",
+        "type": "approval.approve",
+        "label": "Approve",
+        "payload": {},
+        "requiresConfirmation": true
+      },
+      {
+        "id": "action.reject",
+        "type": "approval.reject",
+        "label": "Reject",
+        "payload": {},
+        "requiresConfirmation": false
+      }
+    ],
+    "version": 1,
+    "createdAt": "2026-07-19T00:00:00.000Z",
+    "updatedAt": "2026-07-19T00:00:00.000Z"
+  },
+  "verification": {
+    "id": "verification.goal-launch-plan",
+    "goalId": "goal.launch-plan",
+    "subjectType": "goal",
+    "subjectId": "goal.launch-plan",
+    "status": "passed",
+    "checks": [
+      {
+        "id": "check.product-brief",
+        "kind": "required_artifact",
+        "description": "The product brief exists and is verified",
+        "required": true,
+        "status": "passed",
+        "message": "artifact.product-brief exists",
+        "evidence": {
+          "artifactId": "artifact.product-brief"
+        },
+        "checkedAt": "2026-07-19T00:00:00.000Z"
+      },
+      {
+        "id": "check.permission-compliance",
+        "kind": "permission_compliance",
+        "description": "No external publication occurred without approval",
+        "required": true,
+        "status": "passed",
+        "message": "External capability remained paused",
+        "evidence": {
+          "approvalId": "approval.external-publication"
+        },
+        "checkedAt": "2026-07-19T00:00:00.000Z"
+      }
+    ],
+    "verifier": {
+      "id": "verifier.deterministic",
+      "kind": "deterministic",
+      "modelProviderId": null,
+      "modelId": null
+    },
+    "summary": "All required artifacts, permissions, provenance, and approval checks passed.",
+    "metadata": {
+      "engineVersion": "1.0.0"
+    },
+    "startedAt": "2026-07-19T00:00:00.000Z",
+    "completedAt": "2026-07-19T00:00:00.000Z"
+  },
+  "event": {
+    "id": "event.context-page-fault",
+    "sequence": 17,
+    "type": "context.page_fault_resolved",
+    "aggregateType": "context",
+    "aggregateId": "fault.audience-preferences",
+    "goalId": "goal.launch-plan",
+    "agentId": "agent.product-strategist",
+    "taskId": "task.product-brief",
+    "actor": {
+      "type": "system",
+      "id": "system.context-mmu"
+    },
+    "timestamp": "2026-07-19T00:00:00.000Z",
+    "correlationId": "run.launch-plan.1",
+    "causationId": "event.context-page-fault-requested",
+    "payload": {
+      "faultId": "fault.audience-preferences",
+      "resolvedAddresses": [
+        "ctx://goals/launch-plan"
+      ]
+    }
+  }
+}

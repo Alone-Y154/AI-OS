@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b18"/>
+      <stop offset="0.55" stop-color="#17203f"/>
+      <stop offset="1" stop-color="#26205a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0" stop-color="#8f7cff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8f7cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <g fill="none" stroke="#a99cff" stroke-opacity="0.28">
+    <circle cx="960" cy="485" r="210" stroke-width="2"/>
+    <circle cx="960" cy="485" r="145" stroke-width="1"/>
+    <path d="M750 485h420M960 275v420"/>
+  </g>
+  <text x="960" y="500" text-anchor="middle" fill="#f4f2ff" font-family="Cantarell, sans-serif" font-size="82" font-weight="600" letter-spacing="5">AETHEROS</text>
+  <text x="960" y="565" text-anchor="middle" fill="#c7c1e8" font-family="Cantarell, sans-serif" font-size="24" letter-spacing="4">PHASE 1 · ZERO-EFFECT ALPHA</text>
+</svg>
+

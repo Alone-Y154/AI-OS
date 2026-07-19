@@ -1,0 +1,137 @@
+import type { z } from "zod";
+
+import { AlphaIpcRequestSchema, AlphaIpcResponseSchema } from "./alpha-ipc.js";
+
+import {
+  AgentListResponseSchema,
+  ApiErrorResponseSchema,
+  ApproveRequestSchema,
+  ApprovalListResponseSchema,
+  ApprovalResponseSchema,
+  ArtifactListResponseSchema,
+  ArtifactResponseSchema,
+  CancelGoalRequestSchema,
+  CapabilityListResponseSchema,
+  CompileGoalRequestSchema,
+  CompileGoalResponseSchema,
+  ContextPageListResponseSchema,
+  ContextPageMetadataResponseSchema,
+  ContextPageResponseSchema,
+  ContextPageViewResponseSchema,
+  CreateGoalRequestSchema,
+  EventBatchSchema,
+  EventCursorQuerySchema,
+  GoalDetailResponseSchema,
+  GoalListResponseSchema,
+  GoalQuerySchema,
+  GoalResponseSchema,
+  MemoryResolveApiResponseSchema,
+  ModelDescriptorSchema,
+  ModelListResponseSchema,
+  RejectRequestSchema,
+  RunGoalRequestSchema,
+  RunGoalResponseSchema,
+  SystemHealthResponseSchema,
+  SystemHealthSchema,
+  TaskListResponseSchema,
+  WorkspaceResponseSchema,
+} from "./api.js";
+import { AgentProcessSchema, ModelProfileSchema } from "./agent.js";
+import { ApprovalRequestSchema } from "./approval.js";
+import {
+  ArtifactContentSchema,
+  ArtifactSchema,
+  ArtifactViewSchema,
+} from "./artifact.js";
+import {
+  CapabilityGrantSchema,
+  CapabilityInvocationSchema,
+  CapabilityManifestSchema,
+} from "./capability.js";
+import { JournalEventSchema } from "./events.js";
+import { GoalContractSchema } from "./goal.js";
+import {
+  ContextPageContentSchema,
+  ContextPageFaultSchema,
+  ContextPageSchema,
+  ContextPageViewSchema,
+  MemoryResolveRequestSchema,
+  MemoryResolveResponseSchema,
+} from "./memory.js";
+import {
+  InstallablePackageSchema,
+  SynthesisPlanSchema,
+  SynthesisRequestSchema,
+  SynthesisResultSchema,
+  SynthesisVerificationSchema,
+  SynthesisWorkspaceSchema,
+} from "./synthesis.js";
+import { TaskGraphSchema, TaskNodeSchema } from "./task.js";
+import { VerificationResultSchema } from "./verification.js";
+import { WorkspaceManifestSchema } from "./workspace.js";
+
+export const ContractSchemaRegistry = {
+  "alpha-ipc-request": AlphaIpcRequestSchema,
+  "alpha-ipc-response": AlphaIpcResponseSchema,
+  "goal-contract": GoalContractSchema,
+  "task-node": TaskNodeSchema,
+  "task-graph": TaskGraphSchema,
+  "agent-process": AgentProcessSchema,
+  "model-profile": ModelProfileSchema,
+  "context-page": ContextPageSchema,
+  "context-page-content": ContextPageContentSchema,
+  "context-page-view": ContextPageViewSchema,
+  "context-page-fault": ContextPageFaultSchema,
+  "memory-resolve-request": MemoryResolveRequestSchema,
+  "memory-resolve-response": MemoryResolveResponseSchema,
+  "capability-manifest": CapabilityManifestSchema,
+  "capability-grant": CapabilityGrantSchema,
+  "capability-invocation": CapabilityInvocationSchema,
+  "approval-request": ApprovalRequestSchema,
+  artifact: ArtifactSchema,
+  "artifact-content": ArtifactContentSchema,
+  "artifact-view": ArtifactViewSchema,
+  "workspace-manifest": WorkspaceManifestSchema,
+  "verification-result": VerificationResultSchema,
+  "journal-event": JournalEventSchema,
+  "synthesis-request": SynthesisRequestSchema,
+  "synthesis-plan": SynthesisPlanSchema,
+  "synthesis-workspace": SynthesisWorkspaceSchema,
+  "synthesis-result": SynthesisResultSchema,
+  "synthesis-verification": SynthesisVerificationSchema,
+  "installable-package": InstallablePackageSchema,
+  "api-error-response": ApiErrorResponseSchema,
+  "api-create-goal-request": CreateGoalRequestSchema,
+  "api-compile-goal-request": CompileGoalRequestSchema,
+  "api-run-goal-request": RunGoalRequestSchema,
+  "api-cancel-goal-request": CancelGoalRequestSchema,
+  "api-goal-response": GoalResponseSchema,
+  "api-goal-list-response": GoalListResponseSchema,
+  "api-goal-detail-response": GoalDetailResponseSchema,
+  "api-compile-goal-response": CompileGoalResponseSchema,
+  "api-run-goal-response": RunGoalResponseSchema,
+  "api-agent-list-response": AgentListResponseSchema,
+  "api-task-list-response": TaskListResponseSchema,
+  "api-artifact-list-response": ArtifactListResponseSchema,
+  "api-artifact-response": ArtifactResponseSchema,
+  "api-workspace-response": WorkspaceResponseSchema,
+  "api-context-page-list-response": ContextPageListResponseSchema,
+  "api-context-page-metadata-response": ContextPageMetadataResponseSchema,
+  "api-context-page-response": ContextPageResponseSchema,
+  "api-context-page-view-response": ContextPageViewResponseSchema,
+  "api-memory-resolve-response": MemoryResolveApiResponseSchema,
+  "api-capability-list-response": CapabilityListResponseSchema,
+  "api-approval-list-response": ApprovalListResponseSchema,
+  "api-approval-response": ApprovalResponseSchema,
+  "api-approve-request": ApproveRequestSchema,
+  "api-reject-request": RejectRequestSchema,
+  "api-goal-query": GoalQuerySchema,
+  "api-event-cursor-query": EventCursorQuerySchema,
+  "api-event-batch": EventBatchSchema,
+  "model-descriptor": ModelDescriptorSchema,
+  "api-model-list-response": ModelListResponseSchema,
+  "system-health": SystemHealthSchema,
+  "api-system-health-response": SystemHealthResponseSchema,
+} as const satisfies Record<string, z.ZodType>;
+
+export type ContractSchemaName = keyof typeof ContractSchemaRegistry;

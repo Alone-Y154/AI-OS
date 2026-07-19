@@ -1,0 +1,22 @@
+{
+  "product": "AetherOS",
+  "version": "0.1.0",
+  "status": "healthy",
+  "timestamp": "2026-07-19T00:00:00.000Z",
+  "uptimeSeconds": 42,
+  "components": [
+    {
+      "id": "component.database",
+      "status": "healthy",
+      "message": "SQLite connection is ready"
+    },
+    {
+      "id": "component.model-fabric",
+      "status": "healthy",
+      "message": "Deterministic provider is ready"
+    }
+  ],
+  "metadata": {
+    "externalCredentialsRequired": false
+  }
+}

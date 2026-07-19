@@ -1,0 +1,16 @@
+{
+  "id": "synthesis-result.workspace-extension",
+  "requestId": "synthesis.workspace-extension",
+  "planId": "synthesis-plan.workspace-extension",
+  "workspaceId": "synthesis-workspace.workspace-extension",
+  "status": "dry_run_completed",
+  "implementationTaskArtifactId": "artifact.synthesis-implementation-task",
+  "producedArtifactIds": [
+    "artifact.synthesis-specification",
+    "artifact.synthesis-implementation-task"
+  ],
+  "installablePackage": null,
+  "summary": "The deterministic adapter produced a structured implementation task; it installed nothing.",
+  "error": null,
+  "completedAt": "2026-07-19T00:00:00.000Z"
+}

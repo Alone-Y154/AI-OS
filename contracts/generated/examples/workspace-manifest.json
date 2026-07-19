@@ -1,0 +1,112 @@
+{
+  "id": "workspace.launch-plan",
+  "goalId": "goal.launch-plan",
+  "title": "Privacy-first launch workspace",
+  "layout": {
+    "kind": "responsive_grid",
+    "columns": 12,
+    "rowHeight": 48,
+    "gap": 16,
+    "breakpoints": {
+      "compact": 640,
+      "medium": 1024,
+      "expanded": 1440
+    }
+  },
+  "components": [
+    {
+      "id": "component.goal-overview",
+      "type": "goal.overview",
+      "title": "Launch goal",
+      "placement": {
+        "column": 0,
+        "row": 0,
+        "width": 8,
+        "height": 4,
+        "minWidth": 4,
+        "minHeight": 3
+      },
+      "props": {
+        "showBudget": true
+      },
+      "dataBindings": [
+        {
+          "target": "goal",
+          "source": "goal",
+          "selector": "$",
+          "refresh": "event_driven",
+          "pollIntervalMs": null
+        }
+      ],
+      "actionIds": [
+        "action.run-goal"
+      ],
+      "visibilityRules": []
+    },
+    {
+      "id": "component.approval-queue",
+      "type": "approval.queue",
+      "title": "Approval required",
+      "placement": {
+        "column": 8,
+        "row": 0,
+        "width": 4,
+        "height": 4,
+        "minWidth": 4,
+        "minHeight": 3
+      },
+      "props": {
+        "emphasizeRisk": true
+      },
+      "dataBindings": [
+        {
+          "target": "approvals",
+          "source": "approvals",
+          "selector": "[?status=='pending']",
+          "refresh": "event_driven",
+          "pollIntervalMs": null
+        }
+      ],
+      "actionIds": [
+        "action.approve",
+        "action.reject"
+      ],
+      "visibilityRules": [
+        {
+          "source": "goal",
+          "selector": "status",
+          "operator": "equals",
+          "value": "awaiting_approval"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "action.run-goal",
+      "type": "goal.run",
+      "label": "Run goal",
+      "payload": {
+        "goalId": "goal.launch-plan"
+      },
+      "requiresConfirmation": false
+    },
+    {
+      "id": "action.approve",
+      "type": "approval.approve",
+      "label": "Approve",
+      "payload": {},
+      "requiresConfirmation": true
+    },
+    {
+      "id": "action.reject",
+      "type": "approval.reject",
+      "label": "Reject",
+      "payload": {},
+      "requiresConfirmation": false
+    }
+  ],
+  "version": 1,
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z"
+}

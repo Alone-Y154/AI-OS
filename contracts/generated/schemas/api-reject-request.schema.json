@@ -1,0 +1,14 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/api-reject-request.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "additionalProperties": false
+}

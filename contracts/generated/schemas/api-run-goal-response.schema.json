@@ -1,0 +1,498 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/api-run-goal-response.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "goal": {
+          "type": "object",
+          "properties": {
+            "metadata": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "id": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "userIntent": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "desiredOutcomes": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "constraints": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "completionCriteria": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "approvalPolicy": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "privacyPolicy": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "resourceBudget": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "preferredModelPolicy": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "status": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "createdAt": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "updatedAt": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "completedAt": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "failureReason": {
+              "$ref": "#/$defs/__schema16"
+            }
+          },
+          "required": [
+            "metadata",
+            "id",
+            "userIntent",
+            "desiredOutcomes",
+            "constraints",
+            "completionCriteria",
+            "approvalPolicy",
+            "privacyPolicy",
+            "resourceBudget",
+            "preferredModelPolicy",
+            "status",
+            "createdAt",
+            "updatedAt",
+            "completedAt",
+            "failureReason"
+          ],
+          "additionalProperties": false
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "eventStreamPath": {
+          "type": "string",
+          "pattern": "^\\/v1\\/goals\\/.*"
+        }
+      },
+      "required": [
+        "goal",
+        "accepted",
+        "eventStreamPath"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "labels": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      },
+      "required": [
+        "contractVersion"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "__schema3": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scope",
+              "security",
+              "privacy",
+              "time",
+              "cost",
+              "quality",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "hard": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "description",
+          "hard"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema6": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema7"
+      }
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact_exists",
+            "event_observed",
+            "state_matches",
+            "approval_resolved",
+            "deterministic_check",
+            "manual"
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "kind",
+        "target",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "automatic_safe",
+            "risk_based",
+            "explicit"
+          ]
+        },
+        "requireApprovalFor": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "local_read",
+              "local_write_reversible",
+              "external_read",
+              "external_write",
+              "destructive",
+              "financial",
+              "credential_access",
+              "production_deployment",
+              "privacy_sensitive_access"
+            ]
+          }
+        },
+        "minimumRisk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "allowAgentSelfApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "approvalTimeoutSeconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 604800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "requireApprovalFor",
+        "minimumRisk",
+        "allowAgentSelfApproval",
+        "approvalTimeoutSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        },
+        "allowedExecution": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema10"
+          }
+        },
+        "allowedProviderIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "allowProviderRetention": {
+          "type": "boolean"
+        },
+        "redactBeforeRemote": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "classification",
+        "allowedExecution",
+        "allowedProviderIds",
+        "allowProviderRetention",
+        "redactBeforeRemote"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "string",
+      "enum": [
+        "local",
+        "remote"
+      ]
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "maxAgents": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 256
+        },
+        "maxModelRequests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxWallClockSeconds": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxCostUsd": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "maxAgents",
+        "maxModelRequests",
+        "maxTokens",
+        "maxWallClockSeconds",
+        "maxCostUsd"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "preferredProviderId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preferredModelId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requireLocal": {
+          "type": "boolean"
+        },
+        "allowFallback": {
+          "type": "boolean"
+        },
+        "requiredFeatures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "structured_completion",
+              "streaming_completion",
+              "tool_completion",
+              "vision",
+              "embeddings"
+            ]
+          }
+        }
+      },
+      "required": [
+        "preferredProviderId",
+        "preferredModelId",
+        "requireLocal",
+        "allowFallback",
+        "requiredFeatures"
+      ],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "compiled",
+        "scheduled",
+        "running",
+        "awaiting_approval",
+        "verifying",
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "__schema14": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "__schema15": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema14"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema16": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

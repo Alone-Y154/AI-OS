@@ -1,0 +1,9 @@
+[Unit]
+Description=AetherOS Phase 1 zero-effect runtime
+Documentation=file:/usr/share/doc/aetheros-alpha/README.txt
+Wants=aetherd.service aether-ipcd.service
+After=local-fs.target
+
+[Install]
+WantedBy=multi-user.target
+

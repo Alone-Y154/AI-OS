@@ -1,0 +1,23 @@
+{
+  "id": "approval.external-publication",
+  "requestedAction": "Publish the product brief to the configured external launch destination",
+  "requestingAgentId": "agent.publisher",
+  "reason": "External publication is part of the requested launch plan but requires user authority.",
+  "inputs": {
+    "artifactId": "artifact.product-brief",
+    "destination": "demo://external-publication"
+  },
+  "expectedEffect": "The product brief would become visible outside the local AetherOS runtime.",
+  "riskClass": "high",
+  "actionClass": "external_write",
+  "reversible": false,
+  "rollbackPlan": null,
+  "goalId": "goal.launch-plan",
+  "capabilityId": "publication.external",
+  "capabilityVersion": "1.0.0",
+  "status": "pending",
+  "decision": null,
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z",
+  "expiresAt": "2026-07-20T00:00:00.000Z"
+}

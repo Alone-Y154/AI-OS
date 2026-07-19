@@ -1,0 +1,6 @@
+/.cache/
+/.stage/
+/mkosi.cache/
+/mkosi.output/
+/vm/.state/
+

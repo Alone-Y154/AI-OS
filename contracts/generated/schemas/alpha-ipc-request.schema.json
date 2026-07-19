@@ -1,0 +1,850 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/alpha-ipc-request.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "alpha.hello"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "clientName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "clientVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "supportedVersions": {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "clientName",
+            "clientVersion",
+            "supportedVersions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "system.health"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "demo.start"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.create"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            }
+          },
+          "required": [
+            "intent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "default": 25,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 50
+            },
+            "cursor": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.get"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.detail"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.compile"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.run"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "goal.cancel"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "goalId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "goalId",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "event.poll"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "goalId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "afterSequence": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "limit": {
+              "default": 100,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 250
+            }
+          },
+          "required": [
+            "goalId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "task.list"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "agent.list"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "artifact.list"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "workspace.get"
+        },
+        "params": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "memory.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "memory.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string",
+              "maxLength": 512,
+              "pattern": "^ctx:\\/\\/(identity|preferences|goals|projects|artifacts|skills|system|sessions)\\/[A-Za-z0-9][A-Za-z0-9._~!$&'()*+,;=:@%/-]*$"
+            },
+            "goalId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "agentId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "address",
+            "goalId",
+            "agentId",
+            "purpose"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "capability.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "approval.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "goalId": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "approval.simulateDecision"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "approvalId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "rejected"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "approvalId",
+            "outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "aether.alpha.ipc"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "method": {
+          "type": "string",
+          "const": "model.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "requestId",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "goalId": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "goalId"
+      ],
+      "additionalProperties": false
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "goalId": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "goalId"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

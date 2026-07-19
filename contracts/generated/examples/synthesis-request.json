@@ -1,0 +1,73 @@
+{
+  "id": "synthesis.workspace-extension",
+  "parentGoalId": "goal.launch-plan",
+  "requestedByAgentId": "agent.product-strategist",
+  "requestedCapabilityOrInterface": "A trusted launch-readiness checklist workspace component",
+  "functionalRequirements": [
+    "Render deterministic verification checks",
+    "Expose no arbitrary code"
+  ],
+  "securityConstraints": [
+    "Use the trusted component registry",
+    "Deny network access"
+  ],
+  "allowedFilesystemScope": {
+    "roots": [
+      "workspace://synthesis.workspace-extension/source"
+    ],
+    "readOnly": false,
+    "allowSymlinks": false
+  },
+  "allowedNetworkScope": {
+    "mode": "none",
+    "allowedHosts": [],
+    "allowedPorts": []
+  },
+  "requiredTests": [
+    {
+      "id": "test.component-contract",
+      "name": "Component contract tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "timeoutSeconds": 300,
+      "required": true
+    }
+  ],
+  "approvalPolicy": {
+    "mode": "risk_based",
+    "requireApprovalFor": [
+      "external_write",
+      "destructive",
+      "financial",
+      "credential_access",
+      "production_deployment",
+      "privacy_sensitive_access"
+    ],
+    "minimumRisk": "high",
+    "allowAgentSelfApproval": false,
+    "approvalTimeoutSeconds": 86400
+  },
+  "outputPackageContract": {
+    "packageId": "package.launch-checklist",
+    "packageType": "workspace_component",
+    "expectedFiles": [
+      "manifest.json",
+      "dist/index.js"
+    ],
+    "manifestSchema": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "componentType"
+      ]
+    },
+    "requireSignature": true
+  },
+  "dryRun": true,
+  "status": "requested",
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z"
+}

@@ -1,0 +1,120 @@
+{
+  "goalId": "goal.launch-plan",
+  "nodes": [
+    {
+      "id": "task.product-brief",
+      "goalId": "goal.launch-plan",
+      "parentTaskId": null,
+      "title": "Draft the product brief",
+      "description": "Synthesize the privacy-first positioning, audience, scope, and launch plan.",
+      "kind": "synthesis",
+      "dependencyIds": [],
+      "assignedAgentId": "agent.product-strategist",
+      "requiredContext": [
+        "ctx://goals/launch-plan",
+        "ctx://preferences/privacy"
+      ],
+      "requiredCapabilities": [
+        "memory.read",
+        "artifacts.create"
+      ],
+      "outputContract": {
+        "description": "A Markdown product brief stored as an artifact",
+        "artifactKinds": [
+          "document"
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "title",
+            "body"
+          ]
+        }
+      },
+      "verificationContract": {
+        "requirements": [
+          {
+            "id": "requirement.artifact",
+            "description": "The product brief artifact must exist",
+            "kind": "artifact",
+            "required": true
+          },
+          {
+            "id": "requirement.provenance",
+            "description": "Context provenance must be retained",
+            "kind": "provenance",
+            "required": true
+          }
+        ],
+        "independentVerifierRequired": false
+      },
+      "state": "ready",
+      "priority": 80,
+      "attempt": 0,
+      "maxAttempts": 2,
+      "blockedReason": null,
+      "createdAt": "2026-07-19T00:00:00.000Z",
+      "updatedAt": "2026-07-19T00:00:00.000Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": "task.publication-approval",
+      "goalId": "goal.launch-plan",
+      "parentTaskId": null,
+      "title": "Request publication approval",
+      "description": "Prepare, but do not execute, the external publication capability.",
+      "kind": "approval",
+      "dependencyIds": [
+        "task.product-brief"
+      ],
+      "assignedAgentId": null,
+      "requiredContext": [
+        "ctx://goals/launch-plan"
+      ],
+      "requiredCapabilities": [
+        "publication.external"
+      ],
+      "outputContract": {
+        "description": "A visible approval request",
+        "artifactKinds": [],
+        "schema": {
+          "type": "object",
+          "required": [
+            "approvalRequestId"
+          ]
+        }
+      },
+      "verificationContract": {
+        "requirements": [
+          {
+            "id": "requirement.approval",
+            "description": "An independent user decision is recorded",
+            "kind": "approval",
+            "required": true
+          }
+        ],
+        "independentVerifierRequired": true
+      },
+      "state": "blocked",
+      "priority": 60,
+      "attempt": 0,
+      "maxAttempts": 1,
+      "blockedReason": "Waiting for task.product-brief",
+      "createdAt": "2026-07-19T00:00:00.000Z",
+      "updatedAt": "2026-07-19T00:00:00.000Z",
+      "startedAt": null,
+      "completedAt": null
+    }
+  ],
+  "edges": [
+    {
+      "fromTaskId": "task.publication-approval",
+      "toTaskId": "task.product-brief",
+      "type": "depends_on"
+    }
+  ],
+  "version": 1,
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z"
+}

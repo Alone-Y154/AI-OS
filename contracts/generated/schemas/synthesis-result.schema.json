@@ -1,0 +1,241 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/synthesis-result.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "requestId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "planId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "workspaceId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "dry_run_completed",
+        "implementation_completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "implementationTaskArtifactId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "producedArtifactIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "installablePackage": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "requestId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+            },
+            "packageType": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "workspace_component",
+                "provider",
+                "extension"
+              ]
+            },
+            "manifest": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "packageRef": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "contentHash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "verificationResultId": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "installationStatus": {
+              "type": "string",
+              "enum": [
+                "not_installed",
+                "awaiting_approval",
+                "installed",
+                "rolled_back"
+              ]
+            },
+            "rollbackRef": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema2"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "required": [
+            "id",
+            "requestId",
+            "name",
+            "version",
+            "packageType",
+            "manifest",
+            "packageRef",
+            "contentHash",
+            "signature",
+            "verificationResultId",
+            "installationStatus",
+            "rollbackRef",
+            "createdAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "completedAt": {
+      "$ref": "#/$defs/__schema3"
+    }
+  },
+  "required": [
+    "id",
+    "requestId",
+    "planId",
+    "workspaceId",
+    "status",
+    "implementationTaskArtifactId",
+    "producedArtifactIds",
+    "installablePackage",
+    "summary",
+    "error",
+    "completedAt"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema1"
+          }
+        }
+      ]
+    },
+    "__schema2": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^[a-z][a-z0-9+.-]*:\\/\\/\\S+$"
+    },
+    "__schema3": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+
+install -d -m 0755 /usr/lib /usr/bin /etc
+
+cat >/usr/lib/os-release <<EOF
+PRETTY_NAME="AetherOS Phase 1 Alpha"
+NAME="AetherOS"
+VERSION_ID="${IMAGE_VERSION}"
+VERSION="${IMAGE_VERSION} (Debian 13 / trixie base)"
+VERSION_CODENAME=trixie
+ID=aetheros
+ID_LIKE=debian
+VARIANT="Phase 1 zero-effect alpha"
+VARIANT_ID=phase1-alpha
+IMAGE_ID=aetheros
+IMAGE_VERSION="${IMAGE_VERSION}"
+AETHER_PHASE=1
+AETHER_AUTHORITY=none
+EOF
+ln -sfn ../usr/lib/os-release /etc/os-release
+
+chmod 0755 \
+  /usr/local/libexec/aetheros-session \
+  /opt/aetheros/bin/aetherd \
+  /opt/aetheros/bin/aether-hub \
+  /opt/aetheros/bin/aether-ipcd
+
+ln -sfn /opt/aetheros/bin/aether-hub /usr/bin/aether-hub
+
+dconf update
+gtk-update-icon-cache --force /usr/share/icons/hicolor
+systemctl enable gdm3.service
+systemctl enable NetworkManager.service
+systemctl enable aetheros-alpha.target
+systemctl set-default graphical.target
+

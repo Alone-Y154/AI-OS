@@ -1,0 +1,5 @@
+[Unit]
+Description=AetherOS Phase 1 user session
+Documentation=file:/usr/share/doc/aetheros-alpha/README.txt
+Wants=aether-hub.service
+

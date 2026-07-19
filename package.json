@@ -1,0 +1,32 @@
+{
+  "name": "aether-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AetherOS AI-native operating system vertical slice",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "predev": "npm run build -w @aether-os/contracts",
+    "dev": "node scripts/dev.mjs",
+    "predemo": "npm run build -w @aether-os/contracts",
+    "demo": "node scripts/demo.mjs",
+    "precheck": "npm run build -w @aether-os/contracts",
+    "check": "npm run contracts:check && npm run phase1:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "contracts:check": "node scripts/check-contracts.mjs",
+    "phase1:check": "node scripts/check-phase1.mjs",
+    "build": "npm run build -w @aether-os/contracts && npm run build -w @aether/kernel-api && npm run build -w @aether/desktop",
+    "test": "npm test -w @aether-os/contracts && npm test -w @aether/kernel-api && npm test -w @aether/desktop",
+    "lint": "npm run lint -w @aether-os/contracts && npm run lint -w @aether/kernel-api && npm run lint -w @aether/desktop",
+    "typecheck": "npm run typecheck -w @aether-os/contracts && npm run typecheck -w @aether/kernel-api && npm run typecheck -w @aether/desktop",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

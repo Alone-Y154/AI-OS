@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+exec /opt/aetheros/runtime/node/bin/node \
+  /opt/aetheros/lib/aetherd/apps/kernel-api/dist/alpha-ipc-main.js \
+  "$@"

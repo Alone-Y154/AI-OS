@@ -1,0 +1,107 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/model-descriptor.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "providerId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "providerName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "modelId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "execution": {
+      "type": "string",
+      "enum": [
+        "local",
+        "remote"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "structured_completion",
+          "streaming_completion",
+          "tool_completion",
+          "vision",
+          "embeddings"
+        ]
+      }
+    },
+    "inputCostPerMillionTokensUsd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outputCostPerMillionTokensUsd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "privacyClassification": {
+      "type": "string",
+      "enum": [
+        "local",
+        "zero_retention_remote",
+        "retained_remote"
+      ]
+    },
+    "configured": {
+      "type": "boolean"
+    },
+    "health": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "degraded",
+        "unhealthy"
+      ]
+    }
+  },
+  "required": [
+    "providerId",
+    "providerName",
+    "modelId",
+    "displayName",
+    "execution",
+    "features",
+    "inputCostPerMillionTokensUsd",
+    "outputCostPerMillionTokensUsd",
+    "privacyClassification",
+    "configured",
+    "health"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    }
+  }
+}

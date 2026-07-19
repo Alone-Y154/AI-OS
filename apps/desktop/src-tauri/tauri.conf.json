@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Aether Hub",
+  "mainBinaryName": "aether-hub",
+  "version": "0.1.0",
+  "identifier": "com.aetheros.hub",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:web",
+    "devUrl": "http://127.0.0.1:4318",
+    "frontendDist": "../dist",
+    "removeUnusedCommands": true
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "freezePrototype": true,
+      "capabilities": [
+        {
+          "identifier": "aether-hub-main",
+          "description": "No plugin APIs are exposed to the Phase 1 Hub webview.",
+          "windows": ["main"],
+          "permissions": []
+        }
+      ],
+      "csp": {
+        "default-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost",
+        "font-src": "'self'",
+        "form-action": "'self'",
+        "frame-ancestors": "'none'",
+        "frame-src": "'none'",
+        "img-src": "'self' data:",
+        "media-src": "'none'",
+        "object-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "worker-src": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'self' http://127.0.0.1:4318",
+        "connect-src": "ipc: http://ipc.localhost http://127.0.0.1:4318 ws://127.0.0.1:4318",
+        "font-src": "'self' http://127.0.0.1:4318",
+        "form-action": "'self'",
+        "frame-ancestors": "'none'",
+        "frame-src": "'none'",
+        "img-src": "'self' data: http://127.0.0.1:4318",
+        "media-src": "'none'",
+        "object-src": "'none'",
+        "script-src": "'self' http://127.0.0.1:4318",
+        "style-src": "'self' 'unsafe-inline' http://127.0.0.1:4318",
+        "worker-src": "'none'"
+      },
+      "headers": {
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Permissions-Policy": "camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()",
+        "X-Content-Type-Options": "nosniff"
+      }
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

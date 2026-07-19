@@ -1,0 +1,342 @@
+{
+  "$id": "https://contracts.aetheros.local/1.0.0/synthesis-request.schema.json",
+  "$comment": "Generated from @aether-os/contracts. Do not edit by hand.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "parentGoalId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "requestedByAgentId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "requestedCapabilityOrInterface": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "functionalRequirements": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "securityConstraints": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "allowedFilesystemScope": {
+      "type": "object",
+      "properties": {
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "allowSymlinks": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "roots",
+        "readOnly",
+        "allowSymlinks"
+      ],
+      "additionalProperties": false
+    },
+    "allowedNetworkScope": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "allowlist"
+          ]
+        },
+        "allowedHosts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "allowedPorts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 65535
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "allowedHosts",
+        "allowedPorts"
+      ],
+      "additionalProperties": false
+    },
+    "requiredTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "command": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "command",
+          "timeoutSeconds",
+          "required"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "approvalPolicy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "automatic_safe",
+            "risk_based",
+            "explicit"
+          ]
+        },
+        "requireApprovalFor": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "local_read",
+              "local_write_reversible",
+              "external_read",
+              "external_write",
+              "destructive",
+              "financial",
+              "credential_access",
+              "production_deployment",
+              "privacy_sensitive_access"
+            ]
+          }
+        },
+        "minimumRisk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "allowAgentSelfApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "approvalTimeoutSeconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 604800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "requireApprovalFor",
+        "minimumRisk",
+        "allowAgentSelfApproval",
+        "approvalTimeoutSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "outputPackageContract": {
+      "type": "object",
+      "properties": {
+        "packageId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "packageType": {
+          "type": "string",
+          "enum": [
+            "capability",
+            "workspace_component",
+            "provider",
+            "extension"
+          ]
+        },
+        "expectedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "manifestSchema": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema4"
+          }
+        },
+        "requireSignature": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "packageId",
+        "packageType",
+        "expectedFiles",
+        "manifestSchema",
+        "requireSignature"
+      ],
+      "additionalProperties": false
+    },
+    "dryRun": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "planned",
+        "workspace_ready",
+        "implementing",
+        "verifying",
+        "ready_for_approval",
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "createdAt": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/__schema5"
+    }
+  },
+  "required": [
+    "id",
+    "parentGoalId",
+    "requestedByAgentId",
+    "requestedCapabilityOrInterface",
+    "functionalRequirements",
+    "securityConstraints",
+    "allowedFilesystemScope",
+    "allowedNetworkScope",
+    "requiredTests",
+    "approvalPolicy",
+    "outputPackageContract",
+    "dryRun",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "__schema3": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "__schema4": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema4"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema4"
+          }
+        }
+      ]
+    },
+    "__schema5": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    }
+  }
+}

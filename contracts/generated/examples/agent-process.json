@@ -1,0 +1,103 @@
+{
+  "id": "agent.product-strategist",
+  "parentGoalId": "goal.launch-plan",
+  "parentAgentId": null,
+  "role": "Product strategist",
+  "objective": "Create a grounded privacy-first product brief and launch outline.",
+  "assignedTaskId": "task.product-brief",
+  "modelProfile": {
+    "providerId": "provider.deterministic",
+    "modelId": "deterministic.v1",
+    "execution": "local",
+    "features": [
+      "structured_completion",
+      "tool_completion"
+    ],
+    "structuredOutputSchema": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ]
+    }
+  },
+  "contextAllocation": {
+    "pageReferences": [
+      {
+        "address": "ctx://goals/launch-plan",
+        "summary": "The active launch-plan goal requires private local work and approval before publication.",
+        "version": 1,
+        "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "maxPages": 8,
+    "maxTokens": 16000,
+    "allocatedAt": "2026-07-19T00:00:00.000Z"
+  },
+  "capabilityGrants": [
+    {
+      "id": "grant.artifact-create",
+      "capabilityId": "artifacts.create",
+      "capabilityVersion": "1.0.0",
+      "goalId": "goal.launch-plan",
+      "agentId": "agent.product-strategist",
+      "scope": {
+        "artifactKinds": [
+          "document",
+          "plan"
+        ]
+      },
+      "constraints": [
+        "Write only within the current goal"
+      ],
+      "grantedBy": "policy",
+      "grantedAt": "2026-07-19T00:00:00.000Z",
+      "expiresAt": null,
+      "revokedAt": null
+    }
+  ],
+  "resourceBudget": {
+    "maxAgents": 1,
+    "maxModelRequests": 24,
+    "maxTokens": 120000,
+    "maxWallClockSeconds": 1800,
+    "maxCostUsd": 5
+  },
+  "state": "ready",
+  "checkpoint": null,
+  "outputContract": {
+    "description": "A Markdown product brief stored as an artifact",
+    "artifactKinds": [
+      "document"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ]
+    }
+  },
+  "verificationContract": {
+    "requirements": [
+      {
+        "id": "requirement.artifact",
+        "description": "The product brief artifact must exist",
+        "kind": "artifact",
+        "required": true
+      },
+      {
+        "id": "requirement.provenance",
+        "description": "Context provenance must be retained",
+        "kind": "provenance",
+        "required": true
+      }
+    ],
+    "independentVerifierRequired": false
+  },
+  "createdAt": "2026-07-19T00:00:00.000Z",
+  "updatedAt": "2026-07-19T00:00:00.000Z",
+  "startedAt": null,
+  "completedAt": null,
+  "failureReason": null
+}

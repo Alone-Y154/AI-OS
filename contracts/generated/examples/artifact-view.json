@@ -1,0 +1,43 @@
+{
+  "artifact": {
+    "id": "artifact.product-brief",
+    "parentGoalId": "goal.launch-plan",
+    "producingAgentId": "agent.product-strategist",
+    "sourceTaskId": "task.product-brief",
+    "kind": "document",
+    "name": "Privacy-first personal knowledge product brief",
+    "description": "The verified product brief produced by the product-strategy agent.",
+    "version": 1,
+    "contentType": "text/markdown",
+    "storageRef": "artifact://goal.launch-plan/product-brief/1",
+    "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "sizeBytes": 512,
+    "metadata": {
+      "audience": "product-team"
+    },
+    "provenance": {
+      "sourceType": "agent",
+      "sourceIds": [
+        "agent.product-strategist",
+        "task.product-brief"
+      ],
+      "modelProviderId": "provider.deterministic",
+      "modelId": "deterministic.v1",
+      "capabilityInvocationIds": [
+        "invocation.artifact-create"
+      ],
+      "contextAddresses": [
+        "ctx://goals/launch-plan"
+      ]
+    },
+    "verificationStatus": "passed",
+    "createdAt": "2026-07-19T00:00:00.000Z"
+  },
+  "content": {
+    "artifactId": "artifact.product-brief",
+    "contentType": "text/markdown",
+    "encoding": "utf8",
+    "content": "# Product brief\n\nA local-first, privacy-first personal knowledge application.",
+    "truncated": false
+  }
+}

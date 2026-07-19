@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=AetherOS (Phase 1 Alpha)
+Comment=AI-native AetherOS session on GNOME
+Exec=/usr/local/libexec/aetheros-session
+TryExec=/usr/local/libexec/aetheros-session
+Type=Application
+DesktopNames=AetherOS;GNOME;
+X-GDM-SessionRegisters=true
+

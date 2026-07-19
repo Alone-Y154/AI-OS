@@ -1,0 +1,15 @@
+[Unit]
+Description=Aether Hub (Phase 1 zero-effect alpha)
+Documentation=file:/usr/share/doc/aetheros-alpha/README.txt
+PartOf=aether-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=AETHER_IPC_SOCKET=/run/aetheros/aether-ipcd.sock
+Environment=AETHER_ALPHA=1
+ExecStart=/usr/bin/aether-hub
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+

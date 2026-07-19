@@ -1,0 +1,49 @@
+{
+  "id": "synthesis-verification.workspace-extension",
+  "requestId": "synthesis.workspace-extension",
+  "resultId": "synthesis-result.workspace-extension",
+  "testResults": [
+    {
+      "testId": "test.component-contract",
+      "status": "skipped",
+      "exitCode": null,
+      "outputArtifactId": null
+    }
+  ],
+  "securityFindings": [],
+  "packageContractSatisfied": false,
+  "verificationResult": {
+    "id": "verification.synthesis-workspace-extension",
+    "goalId": "goal.launch-plan",
+    "subjectType": "synthesis",
+    "subjectId": "synthesis.workspace-extension",
+    "status": "passed",
+    "checks": [
+      {
+        "id": "check.dry-run-isolation",
+        "kind": "permission_compliance",
+        "description": "The dry run did not modify the live installation",
+        "required": true,
+        "status": "passed",
+        "message": "Only a task artifact was produced",
+        "evidence": {
+          "artifactId": "artifact.synthesis-implementation-task"
+        },
+        "checkedAt": "2026-07-19T00:00:00.000Z"
+      }
+    ],
+    "verifier": {
+      "id": "verifier.deterministic",
+      "kind": "deterministic",
+      "modelProviderId": null,
+      "modelId": null
+    },
+    "summary": "Dry-run isolation requirements passed; no installable package was produced.",
+    "metadata": {},
+    "startedAt": "2026-07-19T00:00:00.000Z",
+    "completedAt": "2026-07-19T00:00:00.000Z"
+  },
+  "metadata": {
+    "dryRun": true
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+target
+coverage
+.aether
+.tools
+distro/.cache
+distro/.stage
+distro/mkosi.cache
+distro/mkosi.output
+distro/vm/.state
+package-lock.json
+contracts/generated

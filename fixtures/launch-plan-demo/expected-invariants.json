@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "minimum": 6,
+    "requiresCoordinator": true,
+    "requiresParentChildRelation": true
+  },
+  "requiredArtifactNames": [
+    "Product brief",
+    "Implementation outline",
+    "Project workspace manifest"
+  ],
+  "requiredEventTypes": [
+    "context.page_faulted",
+    "context.page_fault_resolved",
+    "context.read",
+    "approval.requested",
+    "verification.completed",
+    "goal.completed"
+  ],
+  "approvalGate": {
+    "capabilityId": "external.publish",
+    "actionClass": "external_write",
+    "riskClass": "high",
+    "mustPauseGoal": true,
+    "externalSideEffectInDemo": false
+  },
+  "terminalVerificationStatus": "passed",
+  "terminalGoalStatus": "completed"
+}

@@ -1,0 +1,7 @@
+{
+  "goalId": "goal.launch-plan",
+  "agentId": "agent.product-strategist",
+  "semanticQuery": "What privacy preferences apply to public launch messaging?",
+  "limit": 5,
+  "purpose": "Draft privacy-safe launch messaging"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "verification.goal-launch-plan",
+  "goalId": "goal.launch-plan",
+  "subjectType": "goal",
+  "subjectId": "goal.launch-plan",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "check.product-brief",
+      "kind": "required_artifact",
+      "description": "The product brief exists and is verified",
+      "required": true,
+      "status": "passed",
+      "message": "artifact.product-brief exists",
+      "evidence": {
+        "artifactId": "artifact.product-brief"
+      },
+      "checkedAt": "2026-07-19T00:00:00.000Z"
+    },
+    {
+      "id": "check.permission-compliance",
+      "kind": "permission_compliance",
+      "description": "No external publication occurred without approval",
+      "required": true,
+      "status": "passed",
+      "message": "External capability remained paused",
+      "evidence": {
+        "approvalId": "approval.external-publication"
+      },
+      "checkedAt": "2026-07-19T00:00:00.000Z"
+    }
+  ],
+  "verifier": {
+    "id": "verifier.deterministic",
+    "kind": "deterministic",
+    "modelProviderId": null,
+    "modelId": null
+  },
+  "summary": "All required artifacts, permissions, provenance, and approval checks passed.",
+  "metadata": {
+    "engineVersion": "1.0.0"
+  },
+  "startedAt": "2026-07-19T00:00:00.000Z",
+  "completedAt": "2026-07-19T00:00:00.000Z"
+}

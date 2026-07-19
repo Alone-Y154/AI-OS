@@ -1,0 +1,20 @@
+{
+  "id": "grant.artifact-create",
+  "capabilityId": "artifacts.create",
+  "capabilityVersion": "1.0.0",
+  "goalId": "goal.launch-plan",
+  "agentId": "agent.product-strategist",
+  "scope": {
+    "artifactKinds": [
+      "document",
+      "plan"
+    ]
+  },
+  "constraints": [
+    "Write only within the current goal"
+  ],
+  "grantedBy": "policy",
+  "grantedAt": "2026-07-19T00:00:00.000Z",
+  "expiresAt": null,
+  "revokedAt": null
+}
